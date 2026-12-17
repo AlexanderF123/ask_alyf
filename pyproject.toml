@@ -36,8 +36,14 @@ build-backend = "flit_core.buildapi"
 [tool.bench.frappe-dependencies]
 frappe = ">=15.0.0,<16.0.0"
 
-[deploy.dependencies.apt]
-packages = ["ripgrep"]
+# Temporarily disabled (17.12.2026): the Frappe Cloud build image fails on
+# "apt-get update": the signing key of its Redis package source is no
+# longer accepted (NO_PUBKEY 1DAFBC586C45B649), so every bench deploy broke in the
+# "ripgrep" step. Without rg, source_grep.py falls back to its Python search
+# (slower). Restore once Frappe has fixed the image
+# (Frappe support ticket #85255).
+# [deploy.dependencies.apt]
+# packages = ["ripgrep"]
 
 # These dependencies are only installed when developer mode is enabled
 [tool.bench.dev-dependencies]
